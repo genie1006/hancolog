@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>작품 상세 > 나의 뜨개 > 한코로그</title>
+    <link rel="stylesheet" href="../css/font.css">
+    <link rel="stylesheet" href="../css/all.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/vars.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/media.css">
+    <link rel="icon" href="../img/icon.png">
+</head>
+<body>
+    <header id="header"> 
+        <div class="container">
+            <header class="header">
+                <h1 class="logo">
+                    <a href="../index.html">
+                        <img src="../img/logo.png" alt="싸움짱_로고_이미지">
+                    </a>
+                </h1>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="../community/index.html">스터디그룹</a></li>
+                        <li><a href="../yarnCalc/index.html">실 계산기</a></li>
+                        <li><a href="../wishList/index.html">위시리스트</a></li>
+                        <li><a href="../myKnitting/index.html">나의 뜨개</a></li>
+                    </ul>
+                </nav>
+                <button class="m_nav">
+                    <img class="m_btn_open" src="../img/m_btn_open.png" alt="모바일_네비게이션_열기버튼_이미지">
+                    <img class="m_btn_close" src="../img/m_btn_close.png" alt="모바일_네비게이션_닫기버튼_이미지">
+                </button>
+            </header>
+        </div>
+     </header>
+
+    <section id="detail_page">
+        <div class="container">
+            <h3>나의 뜨개</h3>
+            <p class="subtit">각 작품의 진행상황을 확인할 수 있어요.</p>
+
+            <a href="./index.html" class="btn_back btn_small"><i class="fa-solid fa-arrow-left"></i></a>
+            <div class="detail">
+                <!-- JS가 채워줌 -->
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <footer class="footer clearfix">
+                <div class="f_logo">
+                    <a href="../index.html"><img src="../img/f_logo.png" alt="로고_이미지"></a>
+                </div>
+                <div class="f_right">
+                    <div class="f_sns">
+                        <ul>
+                            <li><a href="https://open.kakao.com/o/sgzmq0Di" target="_blank"><i class="fa-solid fa-comment"></i></a></li>
+                            <li><a href="https://www.instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+                            <li><a href="https://www.youtube.com/" target="_blank"><i class="fa-brands fa-youtube"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="f_menu">
+                        <ul>
+                            <li><a href="#">회사소개</a></li>
+                            <li><a href="#">이용약관</a></li>
+                            <li><a href="#">개인정보처리방침</a></li>
+                            <li><a href="#">이용안내</a></li>
+                        </ul>
+                    </div> 
+                    <div class="f_copy">
+                        <p>COPYRIGHT HANCOLOG.ALL RIGHTS RESERVED.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+     </footer>
+
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script>
+        // m_nav
+        $(".m_nav").click(function () {
+            $(".nav").toggleClass("on");
+            $(".m_nav").toggleClass("on");
+        })
+        let winW;
+        winSize();
+        function winSize() {
+            winW = $(window).width();
+            $(".nav").removeClass("on");
+            $(".m_nav").removeClass("on");
+        }
+        $(window).resize(function () {
+            winSize();
+        })
+
+        // URL에서 id 읽기
+        const params = new URLSearchParams(location.search)
+        const id = Number(params.get('id'))
+
+        // localStorage에서 데이터 불러오기
+        const savedProjects = localStorage.getItem('projects')
+        const projects = savedProjects ? JSON.parse(savedProjects) : []
+        
+
+        // 진행률 계산
+        projects.forEach(project => {
+            project.parts.forEach(part => {
+                part.progress = Math.round((part.currentRow / part.goalRow) * 100)
+            })
+            const total = project.parts.reduce((sum, part) => sum + part.progress, 0)
+            project.totalProgress = Math.round(total / project.parts.length)
+        })
+
+        const project = projects.find(p => p.id === id)
+
+        if (!project) {
+            location.href = './index.html'
+        } else {
+            // 렌더링 이하 모든 코드를 여기 안으로 넣기
+        }
+
+        // 렌더링
+        document.querySelector('.detail').innerHTML = `
+            <article class="basic">
+                <h2 class="name">${project.name}</h2>
+                <div class="time">
+                    <span>오늘 뜨개 시간</span>
+                    <span class="timer">00:00:00</span>
+                    <div class="time_btn">
+                        <button class="btn_small start"><i class="fa-solid fa-play"></i>시작</button>
+                        <button class="btn_small puase"><i class="fa-solid fa-pause"></i>정지</button>
+                        <button class="btn_small save">저장</button>
+                        <button class="btn_small reset"><i class="fa-solid fa-arrow-rotate-right"></i>초기화</button>
+                    </div>
+                </div>
+                <div class="progress_wrap">
+                    <div class="info">
+                        <span>전체진행률</span>
+                        <span class="totalProgress">${project.totalProgress}%</span>
+                    </div>
+                    <span class="gauge">
+                        <span style="width: ${project.totalProgress}%"></span>
+                    </span>
+                </div>
+            </article>
+
+            <article class="part_wrap">
+                <h2>파트선택</h2>
+                <div class="parts">
+                ${project.parts.map((part, index) => `
+                    <button class="p_name tab_btn" data-index="${index}">${part.name}</button>
+                    <div class="p_cont tab_cont" data-index="${index}">
+                        <div class="progress_wrap">
+                            <div class="info">
+                                <span>파트별 진행률</span>
+                                <span class="progress">${part.progress}%</span>
+                            </div>
+                            <span class="gauge">
+                                <span style="width: ${part.progress}%"></span>
+                            </span>
+                        </div>
+                        <div class="p_add">
+                            <div class="row_add">
+                                <span>단수추가
+                                    <span class="currentRow current">${part.currentRow}<em class="goalRow goal"> / ${part.goalRow}단</em></span>
+                                </span>
+                                <div class="btn_num">
+                                    <button class="btn_small minus"><i class="fa-solid fa-minus"></i></button>
+                                    <input type="number" inputmode="numeric" value="1">
+                                    <button class="btn_small plus"><i class="fa-solid fa-plus"></i></button>
+                                </div>
+                                <button class="btn_small add">추가</button>
+                            </div>
+                            <div class="stitch_add">
+                                <span>코수추가
+                                    <span class="currentRow current">${part.currentStitch}<em class="goalRow goal"> / ${part.goalStitch}코</em></span>
+                                </span>
+                                <div class="btn_num">
+                                    <button class="btn_small minus"><i class="fa-solid fa-minus"></i></button>
+                                    <input type="number" inputmode="numeric" value="1">
+                                    <button class="btn_small plus"><i class="fa-solid fa-plus"></i></button>
+                                </div>
+                                <button class="btn_small add">추가</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')}
+                </div>
+            </article>
+
+            <article class="diary">
+                <h2>뜨개일기</h2>
+                <div class="calendar">
+                    <div class="cal_btn">
+                        <div class="btn_left">
+                            <i class="fa-solid fa-angles-left"></i>
+                            <i class="fa-solid fa-angle-left"></i>
+                        </div>
+                        <div class="btn_rigth">
+                            <i class="fa-solid fa-angle-right"></i>
+                            <i class="fa-solid fa-angles-right"></i>
+                        </div>
+                    </div>
+                    <table>
+                        <caption></caption>
+                        <thead>
+                            <tr>
+                                <th class="sun">일</th>
+                                <th>월</th>
+                                <th>화</th>
+                                <th>수</th>
+                                <th>목</th>
+                                <th>금</th>
+                                <th class="sat">토</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <a href="./diary-add.html?id=${project.id}" class="btn_big add_dairy">
+                    <i class="fa-solid fa-plus"></i> 일기 쓰기
+                </a>
+            </article>
+        `
+
+        // 달력
+        function renderCalendar(year, month, project) {
+            const diaries = project.diaries || []
+            const firstDay = new Date(year, month - 1, 1).getDay()
+            const lastDate = new Date(year, month, 0).getDate()
+            let html = ''
+            let day = 1
+            let started = false
+
+            for (let week = 0; week < 6; week++) {
+                html += '<tr>'
+                for (let d = 0; d < 7; d++) {
+                    if (!started && d === firstDay) started = true
+                    if (!started || day > lastDate) {
+                        html += '<td></td>'
+                    } else {
+                        const cls = d === 0 ? 'sun' : d === 6 ? 'sat' : ''
+                        const dateStr = `${year}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`
+                        const diary = diaries.find(d => d.date === dateStr)
+                        html += `
+                            <td class="${cls}">
+                                <div class="td_inner">
+                                    <em class="date">${day}</em>
+                                    <div class="diary_pre">
+                                        ${diary && diary.img ? `<img src="${diary.img}" alt="${dateStr}_뜨개기록">` : ''}
+                                        ${diary ? `<span>일기보기</span>` : ''}
+                                    </div>
+                                </div>
+                            </td>
+                        `
+                        day++
+                    }
+                }
+                html += '</tr>'
+                if (day > lastDate) break
+            }
+            $('.calendar table caption').text(`${month}월`)
+            $('.calendar table tbody').html(html)
+            $('.calendar table').data('year', year).data('month', month)
+        }
+
+        const now = new Date()
+        let calYear = now.getFullYear()
+        let calMonth = now.getMonth() + 1
+        renderCalendar(calYear, calMonth, project)
+
+        // 달력 버튼
+        $(document).on('click', '.btn_left .fa-angles-left', function() { calYear--; renderCalendar(calYear, calMonth, project) })
+        $(document).on('click', '.btn_left .fa-angle-left', function() {
+            calMonth--
+            if (calMonth < 1) { calMonth = 12; calYear-- }
+            renderCalendar(calYear, calMonth, project)
+        })
+        $(document).on('click', '.btn_rigth .fa-angle-right', function() {
+            calMonth++
+            if (calMonth > 12) { calMonth = 1; calYear++ }
+            renderCalendar(calYear, calMonth, project)
+        })
+        $(document).on('click', '.btn_rigth .fa-angles-right', function() { calYear++; renderCalendar(calYear, calMonth, project) })
+
+        // 일기보기
+        $(document).on('click', '.diary_pre span', function() {
+            const day = $(this).closest('.td_inner').find('.date').text()
+            const year = $('.calendar table').data('year')
+            const month = String($('.calendar table').data('month')).padStart(2, '0')
+            const fullDate = `${year}-${month}-${String(day).padStart(2, '0')}`
+            location.href = `./diary-add.html?id=${project.id}&date=${fullDate}`
+        })
+
+        // 타이머
+        let timerInterval = null
+        let seconds = project.timer
+
+        function updateTimerDisplay() {
+            const h = String(Math.floor(seconds / 3600)).padStart(2, '0')
+            const m = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0')
+            const s = String(seconds % 60).padStart(2, '0')
+            $('.timer').text(`${h}:${m}:${s}`)
+        }
+        updateTimerDisplay()
+
+        $('.time_btn .start').click(function() {
+            if (timerInterval) return
+            timerInterval = setInterval(() => { seconds++; updateTimerDisplay() }, 1000)
+            $('.time_btn').addClass('on')
+        })
+        $('.time_btn .puase').click(function() {
+            clearInterval(timerInterval); timerInterval = null
+            $('.time_btn').removeClass('on')
+        })
+        $('.time_btn .save').click(function() {
+            project.timer = seconds
+            localStorage.setItem('projects', JSON.stringify(projects))
+            alert('저장완료')
+        })
+        $('.time_btn .reset').click(function() {
+            clearInterval(timerInterval); timerInterval = null
+            seconds = 0; updateTimerDisplay()
+            $('.time_btn').removeClass('on')
+        })
+
+        // 파트 탭
+        $(".part_wrap .tab_btn").click(function() {
+            const index = $(this).data("index")
+            $(".tab_btn").removeClass("active")
+            $(this).addClass("active")
+            $(".tab_cont").removeClass("on")
+            $(`.tab_cont[data-index="${index}"]`).addClass("on")
+        })
+        $(".tab_btn").first().addClass("active")
+        $(".tab_cont").first().addClass("on")
+
+        // 단수 추가
+        $(document).on('click', '.row_add .add', function() {
+            const val = Number($(this).siblings('.btn_num').find('input').val())
+            const index = $(this).closest('.tab_cont').data('index')
+            const newRow = project.parts[index].currentRow + val
+            if (newRow > project.parts[index].goalRow) { alert('목표 단수를 초과할 수 없습니다.'); return }
+            project.parts[index].currentRow += val
+            project.parts[index].progress = Math.round((project.parts[index].currentRow / project.parts[index].goalRow) * 100)
+            $(this).closest('.row_add').find('.current').html(`${project.parts[index].currentRow}<em class="goalRow goal"> / ${project.parts[index].goalRow}단</em>`)
+            $(this).closest('.tab_cont').find('.progress').text(project.parts[index].progress + '%')
+            $(this).closest('.tab_cont').find('.gauge > span').css('width', project.parts[index].progress + '%')
+            localStorage.setItem('projects', JSON.stringify(projects))
+        })
+
+        // 코수 추가
+        $(document).on('click', '.stitch_add .btn_small.add', function() {
+            const val = Number($(this).siblings('.btn_num').find('input').val())
+            const index = $(this).closest('.tab_cont').data('index')
+            const newStitch = project.parts[index].currentStitch + val
+            if (newStitch > project.parts[index].goalStitch) { alert('목표 코수를 초과할 수 없어요!'); return }
+            project.parts[index].currentStitch += val
+            if (project.parts[index].currentStitch === project.parts[index].goalStitch) {
+                project.parts[index].currentRow += 1
+                project.parts[index].currentStitch = 0
+                $(this).closest('.p_add').find('.row_add .current').html(`${project.parts[index].currentRow}<em class="goalRow goal"> / ${project.parts[index].goalRow}단</em>`)
+            }
+            project.parts[index].progress = Math.round((project.parts[index].currentRow / project.parts[index].goalRow) * 100)
+            $(this).closest('.stitch_add').find('.current').html(`${project.parts[index].currentStitch}<em class="goalRow goal"> / ${project.parts[index].goalStitch}코</em>`)
+            $(this).closest('.tab_cont').find('.progress').text(project.parts[index].progress + '%')
+            $(this).closest('.tab_cont').find('.gauge > span').css('width', project.parts[index].progress + '%')
+            localStorage.setItem('projects', JSON.stringify(projects))
+        })
+
+        // btn_num
+        $(document).on('click', '.btn_num .plus', function() {
+            const input = $(this).siblings('input')
+            input.val(Number(input.val()) + 1)
+        })
+        $(document).on('click', '.btn_num .minus', function() {
+            const input = $(this).siblings('input')
+            let val = Number(input.val())
+            if (val > 1) input.val(val - 1)
+        })
+        $(document).on('click', '.p_add .btn_num .minus', function() {
+            const input = $(this).siblings('input')
+            input.val(Number(input.val()) - 1)
+        })
+
+        // 일기 쓰기
+        // 일기 모달 열기
+        $(document).on('click', '.diary .add_dairy', function() {
+            if ($(window).width() <= 768) {
+                const projectId = // 현재 작품 id
+                location.href = `./diary-add.html?id=${projectId}`
+            } else {
+                $('.diary_modal_wrap').addClass('on')
+            }
+        })
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>새 작품 추가 > 나의 뜨개 > 한코로그</title>
+
+    <link rel="stylesheet" href="../css/font.css">
+    <link rel="stylesheet" href="../css/all.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/vars.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/media.css">
+    <link rel="icon" href="../img/icon.png">
+</head>
+<body>
+    <header id="header"> 
+        <div class="container">
+            <header class="header">
+                <h1 class="logo">
+                    <a href="../index.html">
+                        <img src="../img/logo.png" alt="싸움짱_로고_이미지">
+                    </a>
+                </h1>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="../community/index.html">스터디그룹</a></li>
+                        <li><a href="../yarnCalc/index.html">실 계산기</a></li>
+                        <li><a href="../wishList/index.html">위시리스트</a></li>
+                        <li><a href="../myKnitting/index.html">나의 뜨개</a></li>
+                    </ul>
+                </nav>
+                <button class="m_nav">
+                    <img class="m_btn_open" src="../img/m_btn_open.png" alt="모바일_네비게이션_열기버튼_이미지">
+                    <img class="m_btn_close" src="../img/m_btn_close.png" alt="모바일_네비게이션_닫기버튼_이미지">
+                </button>
+            </header>
+        </div>
+     </header>
+
+    <section id="add_page">
+        <div class="container">
+            <h3>나의 뜨개</h3>
+            <p class="subtit">새로운 작품을 추가해보세요.</p>
+
+            <a href="./index.html" class="btn_back btn_small"><i class="fa-solid fa-arrow-left"></i></a>
+
+            <article class="add_basic_wrap">
+                <h2>새 작품 추가</h2>
+                <div class="add_basic">
+                    <input type="text" class="name" placeholder="작품이름">
+                    <select class="category">
+                        <option selected hidden>카테고리 선택</option>
+                        <option>상의</option>
+                        <option>하의</option>
+                        <option>가방</option>
+                        <option>모자</option>
+                        <option>목도리</option>
+                        <option>소품</option>
+                        <option>기타</option>
+                    </select>
+                    <input type="date" class="startDate">
+                </div>
+            </article>
+            <article class="add_part_wrap">
+                <h2>파트 구성</h2>
+                <div class="add_part">
+                    <input type="text" class="parts_name" placeholder="파트이름">
+                    <button class="btn_mini delete"><i class="fa-regular fa-trash-can"></i></button>
+                    <input type="number" class="parts_goalRow" placeholder="목표 단수">
+                    <input type="number" class="parts_goalStitch" placeholder="목표 코수">
+                </div>
+                <button class="btn_big part_add"><i class="fa-solid fa-plus"></i> 파트 추가</button>
+            </article>
+            <article class="add_goal_wrap">
+                <h2>목표 설정</h2>
+                <div class="add_goal">
+                    <div class="goal_date">
+                        <span>목표일</span>
+                        <input type="date" class="goalDate">
+                    </div>
+                    <div class="goal_time">
+                        <span>하루 목표 시간(분)</span>
+                        <div class="btn_num">
+                            <button class="btn_small minus"><i class="fa-solid fa-minus"></i></button>
+                            <input type="number" inputmode="numeric" value="1">
+                            <button class="btn_small plus"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </article>
+            <article class="add_sg_wrap">
+                <h2>챌린지 공유</h2>
+                <div class="add_sg">
+                    <span>스터디 그룹에 목표 공유하기</span>
+                    <span class="swich"><span class="circle"></span></span>
+                    <select>
+                        <option selected hidden>그룹 선택</option>
+                        <option>싸움짱</option>
+                        <option>봄 뜨개 스터디</option>
+                    </select>
+                </div>
+            </article>
+            <button class="btn_big add_save">저장</button>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <footer class="footer clearfix">
+                <div class="f_logo">
+                    <a href="../index.html"><img src="../img/f_logo.png" alt="로고_이미지"></a>
+                </div>
+                <div class="f_right">
+                    <div class="f_sns">
+                        <ul>
+                            <li><a href="https://open.kakao.com/o/sgzmq0Di" target="_blank"><i class="fa-solid fa-comment"></i></a></li>
+                            <li><a href="https://www.instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+                            <li><a href="https://www.youtube.com/" target="_blank"><i class="fa-brands fa-youtube"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="f_menu">
+                        <ul>
+                            <li><a href="#">회사소개</a></li>
+                            <li><a href="#">이용약관</a></li>
+                            <li><a href="#">개인정보처리방침</a></li>
+                            <li><a href="#">이용안내</a></li>
+                        </ul>
+                    </div> 
+                    <div class="f_copy">
+                        <p>COPYRIGHT HANCOLOG.ALL RIGHTS RESERVED.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+     </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script>
+        // m_nav
+        $(".m_nav").click(function () {
+            $(".nav").toggleClass("on");
+            $(".m_nav").toggleClass("on");
+        })
+        let winW;
+        winSize();
+        function winSize() {
+            winW = $(window).width();
+            $(".nav").removeClass("on");
+            $(".m_nav").removeClass("on");
+        }
+        $(window).resize(function () { winSize() })
+
+        // 스위치
+        $('.add_sg .swich').click(function() {
+            $(this).toggleClass('on')
+            $('.add_sg select').prop('disabled', !$(this).hasClass('on'))
+        })
+        $('.add_sg select').prop('disabled', true)
+
+        // 파트 추가
+        $('.part_add').click(function() {
+            $(this).before(`
+                <div class="add_part">
+                    <input type="text" class="parts_name" placeholder="파트이름">
+                    <button class="btn_mini delete"><i class="fa-regular fa-trash-can"></i></button>
+                    <input type="number" class="parts_goalRow" placeholder="목표 단수">
+                    <input type="number" class="parts_goalStitch" placeholder="목표 코수">
+                </div>
+            `)
+        })
+
+        // 파트 삭제
+        $(document).on('click', '.delete', function() {
+            if ($('.add_part').length <= 1) {
+                alert('파트는 최소 1개 이상이어야 해요!')
+                return
+            }
+            $(this).closest('.add_part').remove()
+        })
+
+        // btn_num
+        $(document).on('click', '.btn_num .plus', function() {
+            const input = $(this).siblings('input')
+            input.val(Number(input.val()) + 1)
+        })
+        $(document).on('click', '.btn_num .minus', function() {
+            const input = $(this).siblings('input')
+            let val = Number(input.val())
+            if (val > 1) input.val(val - 1)
+        })
+
+        // 페이지 로드 시 editId 있으면 기존 데이터 채우기
+        const params = new URLSearchParams(location.search)
+        const editId = Number(params.get('id'))
+
+        if (editId) {
+            const savedProjects = JSON.parse(localStorage.getItem('projects')) || []
+            const project = savedProjects.find(p => p.id === editId)
+
+            if (project) {
+                $('.add_basic .name').val(project.name)
+                $('.add_basic .category').val(project.category)
+                $('.add_basic .startDate').val(project.startDate)
+                $('.add_goal .goalDate').val(project.goalDate)
+                $('.goal_time input[type="number"]').val(project.goalTimePerDay)
+
+                $('.add_part_wrap .add_part').remove()
+                project.parts.forEach(part => {
+                    $('.part_add').before(`
+                        <div class="add_part">
+                            <input type="text" class="parts_name" placeholder="파트이름" value="${part.name}">
+                            <button class="btn_mini delete"><i class="fa-regular fa-trash-can"></i></button>
+                            <input type="number" class="parts_goalRow" placeholder="목표 단수" value="${part.goalRow}">
+                            <input type="number" class="parts_goalStitch" placeholder="목표 코수" value="${part.goalStitch}">
+                        </div>
+                    `)
+                })
+            }
+        }
+
+        // 저장
+        $('.add_save').click(function() {
+            const name = $('.add_basic .name').val()
+            const category = $('.add_basic .category').val()
+            const startDate = $('.add_basic .startDate').val()
+            const goalDate = $('.add_goal .goalDate').val()
+            const goalTimePerDay = Number($('.goal_time input[type="number"]').val())
+
+            // 유효성 검사
+            if (!name.trim()) { alert('작품 이름을 입력해주세요!'); return }
+            if (!category || category === '카테고리 선택') { alert('카테고리를 선택해주세요!'); return }
+            if (!startDate) { alert('시작일을 선택해주세요!'); return }
+            if (!goalDate) { alert('목표일을 선택해주세요!'); return }
+            if (goalDate <= startDate) { alert('목표일은 시작일보다 이후여야 해요!'); return }
+
+            // 파트 유효성 검사
+            let partValid = true
+            $('.add_part').each(function() {
+                const partName = $(this).find('.parts_name').val()
+                const goalRow = $(this).find('.parts_goalRow').val()
+                const goalStitch = $(this).find('.parts_goalStitch').val()
+                if (!partName.trim() || !goalRow || !goalStitch) {
+                    partValid = false
+                    return false
+                }
+            })
+            if (!partValid) { alert('파트 정보를 모두 입력해주세요!'); return }
+
+            // 파트 읽기
+            const parts = []
+            $('.add_part').each(function(index) {
+                parts.push({
+                    id: `p${index + 1}`,
+                    name: $(this).find('.parts_name').val(),
+                    goalRow: Number($(this).find('.parts_goalRow').val()),
+                    currentRow: 0,
+                    goalStitch: Number($(this).find('.parts_goalStitch').val()),
+                    currentStitch: 0
+                })
+            })
+
+            // 기존 데이터 불러오기
+            const savedProjects = JSON.parse(localStorage.getItem('projects')) || []
+
+            // URL에서 editId 읽기
+            const params = new URLSearchParams(location.search)
+            const editId = Number(params.get('id'))
+
+            if (editId) {
+                // 수정
+                const index = savedProjects.findIndex(p => p.id === editId)
+                savedProjects[index] = { 
+                    ...savedProjects[index], 
+                    name, category, startDate, goalDate, goalTimePerDay, parts 
+                }
+            } else {
+                // 신규 추가
+                savedProjects.push({
+                    id: Date.now(),
+                    name, category, startDate, goalDate, goalTimePerDay,
+                    timer: 0,
+                    diaries: [],
+                    studyGroup: {
+                        enabled: $('.swich').hasClass('on'),
+                        groupName: $('.add_sg select').val() || ''
+                    },
+                    parts
+                })
+            }
+
+            localStorage.setItem('projects', JSON.stringify(savedProjects))
+            location.href = './index.html'
+        })  
+    
+    </script>
+</body>
+</html>

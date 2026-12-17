@@ -1,0 +1,113 @@
+@charset "utf-8";
+
+/* header */
+.header .nav ul li:nth-of-type(3) a{
+    color: var(--subText_color);
+}
+.header .nav ul li a:hover{
+    color: var(--mainText_color);
+}
+
+/* wish_list */
+#wish_list{}
+.wish_list{
+    margin: 50px 0;
+}
+.wish_list .wish_list_wrap{
+    display: flex;
+    justify-content: space-between;
+}
+.wish_list .wish_list_wrap .my_list{
+    width: 48%;
+}
+.wish_list .wish_list_wrap .my_list .wish_filter{}
+.wish_list .wish_list_wrap .my_list .wish_filter .filter_btn{}
+.wish_list .wish_list_wrap .my_list .wish_filter .filter_btn:first-child{
+    display: block;
+    margin-bottom: 0.5rem;
+}
+.wish_list .wish_list_wrap .my_list .wish_wrap{
+    margin-top: 1rem;
+}
+.wish_list .wish_list_wrap .my_list .wish_wrap .wish_card{
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--subBg400);
+    border: 1px solid var(--subBg300);
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+.wish_list .wish_list_wrap .my_list .wish_wrap .wish_card > div{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+.wish_list .wish_list_wrap .my_list .wish_wrap .wish_card >div h4{
+    font-family: var(--titleFont);
+    color: var(--black);
+    font-size: 1.35rem;
+    width: 70%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.wish_list .wish_list_wrap .my_list .wish_wrap .wish_card >div .btn_group{
+    width: 30%;
+    text-align: right;
+}
+.wish_list .wish_list_wrap .my_list .wish_wrap .wish_card >div .btn_group .wish_category_badge{
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+.wish_list .wish_list_wrap .my_list .wish_wrap .wish_card >div .btn_group .wish_delete{}
+
+.wish_list .wish_list_wrap .my_list .wish_wrap .wish_card >div .wish_price_text{
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 40px;
+}
+.wish_list .wish_list_wrap .my_list .wish_wrap .wish_card >div .wish_link{
+    line-height: 40px;
+}
+.wish_list .wish_list_wrap .my_list .wish_wrap .wish_card .wish_memo_text{
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--subBg300);
+    background-color: var(--subBg500);
+    border-radius: 5px;
+    font-size: 0.7rem;
+    font-weight: 400;
+    font-family: var(--mainFont);
+}
+.wish_list .wish_list_wrap .form_wrap{
+    width: 48%;
+}
+.wish_list .wish_list_wrap .form_wrap .wish_form{
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--subBg400);
+    border: 1px solid var(--subBg300);
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+.wish_list .wish_list_wrap .form_wrap .wish_form > input{
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+}
+.wish_list .wish_list_wrap .form_wrap .wish_form .wish_category{
+    margin-bottom: 0.5rem;
+}
+.wish_list .wish_list_wrap .form_wrap .wish_form .wish_category > option{}
+.wish_list .wish_list_wrap .form_wrap .wish_form .wish_memo{
+    width: 100%;
+    height: 200px;
+    padding: 0.5rem;
+    border: 1px solid var(--subBg300);
+    background-color: var(--subBg500);
+    border-radius: 5px;
+    font-size: 0.7rem;
+    font-weight: 400;
+    font-family: var(--mainFont);
+}

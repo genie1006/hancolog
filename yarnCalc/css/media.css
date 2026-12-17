@@ -1,0 +1,71 @@
+@media (max-width:1210px) {}
+
+@media (max-width:1024px) {}
+
+@media (max-width:960px) {
+    .yarn_calc{
+        margin: 30px 0;
+    }
+    /* calc_wrap */
+    .yarn_calc .calc_wrap .wrap_left .type_wrap{
+        margin-bottom: 30px;
+    }
+    /* ball_wrap */
+    .yarn_calc .calc_wrap .wrap_left .ball_wrap{
+        margin-bottom: 30px;
+    }
+    /* result_wrap */
+    .yarn_calc .calc_wrap .wrap_right .result_wrap{
+        margin-bottom: 30px;
+    }
+    /* calc_notice */
+    .yarn_calc .calc_wrap .wrap_right .calc_notice{
+        margin-bottom: 30px;
+    } 
+}
+
+@media (max-width:768px) {
+    /* calc_wrap */
+    .yarn_calc .calc_wrap{
+        flex-direction: column;
+    }
+    .yarn_calc .calc_wrap .wrap_left{
+        width: 100%;
+        margin-bottom: 30px;
+    }
+    .yarn_calc .calc_wrap .wrap_right{
+        width: 100%;
+    }
+}
+
+@media (max-width:600px) {}
+
+@media (max-width:480px) {
+    .yarn_calc{
+        margin: 15px 0;
+    }
+    /* calc_wrap */
+    .yarn_calc .calc_wrap .wrap_left{
+        margin-bottom: 15px;
+    }
+    .yarn_calc .calc_wrap .wrap_left .type_wrap{
+        margin-bottom: 15px;
+    }
+    /* ball_wrap */
+    .yarn_calc .calc_wrap .wrap_left .ball_wrap{
+        margin-bottom: 15px;
+    }
+    /* result_wrap */
+    .yarn_calc .calc_wrap .wrap_right .result_wrap{
+        margin-bottom: 15px;
+    }
+    .yarn_calc .calc_wrap .wrap_right .calc_notice ul li{
+        font-size: 0.8rem;
+    }
+    /* calc_notice */
+    .yarn_calc .calc_wrap .wrap_right .calc_notice{
+        margin-bottom: 15px;
+    } 
+}
+
+@media (max-width:320px) {}

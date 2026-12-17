@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>위시리스트 > 한코로그</title>
+    <link rel="stylesheet" href="../css/font.css">
+    <link rel="stylesheet" href="../css/all.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/vars.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/media.css">
+    <link rel="icon" href="../img/icon.png">
+</head> 
+<body>
+    <header id="header"> 
+        <div class="container">
+            <header class="header">
+                <h1 class="logo">
+                    <a href="../index.html">
+                        <img src="../img/logo.png" alt="싸움짱_로고_이미지">
+                    </a>
+                </h1>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="../community/index.html">스터디그룹</a></li>
+                        <li><a href="../yarnCalc/index.html">실 계산기</a></li>
+                        <li><a href="../wishList/index.html">위시리스트</a></li>
+                        <li><a href="../myKnitting/index.html">나의 뜨개</a></li>
+                    </ul>
+                </nav>
+                <button class="m_nav">
+                    <img class="m_btn_open" src="../img/m_btn_open.png" alt="모바일_네비게이션_열기버튼_이미지">
+                    <img class="m_btn_close" src="../img/m_btn_close.png" alt="모바일_네비게이션_닫기버튼_이미지">
+                </button>
+            </header>
+        </div>
+    </header>
+
+    <section id="wish_list">
+        <div class="container">
+            <section class="wish_list">
+                <h3>위시리스트</h3>
+                <p class="subtit">사고 싶은 뜨개 용품을 저장해요.</p>
+
+                <div class="wish_list_wrap">
+                    <div class="my_list">
+                        <h2>나의 위시리스트</h2>
+                        <div class="wish_filter">
+                            <button class="filter_btn active tab_btn" data-category="전체">전체</button>
+                            <button class="filter_btn tab_btn" data-category="실">실</button>
+                            <button class="filter_btn tab_btn" data-category="바늘">바늘</button>
+                            <button class="filter_btn tab_btn" data-category="도구">도구</button>
+                            <button class="filter_btn tab_btn" data-category="도안">도안</button>
+                            <button class="filter_btn tab_btn" data-category="기타">기타</button>
+                        </div>
+                        
+                        <ul class="wish_wrap">
+                            <!-- js 데이터 -->
+                            <li class="wish_card" data-id="${item.id}">
+                                <!-- <div class="wish_info"> -->
+
+                                    <div>
+                                        <h4 class="wish_name_text">작품명</h4>
+                                        <div class="btn_group">
+                                            <span class="wish_category_badge">카테고리</span>
+                                            <button class="btn_mini wish_delete"><i class="fa-regular fa-trash-can"></i></button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <span class="wish_price_text">가격</span>
+                                        <a href="${item.url}" target="_blank" class="wish_link btn_small"><i class="fa-solid fa-arrow-up-right-from-square"></i> 링크 열기</a>
+                                    </div>
+
+                                    <p class="wish_memo_text">메모</p>
+
+                                <!-- </div> -->
+                            </li>
+                        </ul>
+                    </div>
+
+
+                    <div class="form_wrap">
+                        <h2>위시리스트 추가하기</h2>
+                        <div class="wish_form">
+                            <input type="text" class="wish_name" placeholder="상품명">
+                            <input type="url" class="wish_url" placeholder="상품 링크 (https://...)">
+                            <input type="text" class="wish_price" placeholder="가격 (선택)">
+                            <select class="wish_category">
+                                <option selected hidden>카테고리 선택</option>
+                                <option>실</option>
+                                <option>바늘</option>
+                                <option>도구</option>
+                                <option>도안</option>
+                                <option>기타</option>
+                            </select>
+                            <textarea class="wish_memo" placeholder="메모 (선택)"></textarea>
+                        </div>
+                        <button class="btn_big wish_add">추가하기</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <footer class="footer clearfix">
+                <div class="f_logo">
+                    <a href="../index.html"><img src="../img/f_logo.png" alt="로고_이미지"></a>
+                </div>
+                <div class="f_right">
+                    <div class="f_sns">
+                        <ul>
+                            <li><a href="https://open.kakao.com/o/sgzmq0Di" target="_blank"><i class="fa-solid fa-comment"></i></a></li>
+                            <li><a href="https://www.instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+                            <li><a href="https://www.youtube.com/" target="_blank"><i class="fa-brands fa-youtube"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="f_menu">
+                        <ul>
+                            <li><a href="#">회사소개</a></li>
+                            <li><a href="#">이용약관</a></li>
+                            <li><a href="#">개인정보처리방침</a></li>
+                            <li><a href="#">이용안내</a></li>
+                        </ul>
+                    </div> 
+                    <div class="f_copy">
+                        <p>COPYRIGHT HANCOLOG.ALL RIGHTS RESERVED.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="./js/script.js"></script>
+</body>
+</html>

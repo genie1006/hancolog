@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 뜨개 > 한코로그</title>
+    <link rel="stylesheet" href="../css/font.css">
+    <link rel="stylesheet" href="../css/all.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/vars.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/media.css">
+    <link rel="icon" href="../img/icon.png">
+</head> 
+<body>
+     <header id="header"> 
+        <div class="container">
+            <header class="header">
+                <h1 class="logo">
+                    <a href="../index.html">
+                        <img src="../img/logo.png" alt="싸움짱_로고_이미지">
+                    </a>
+                </h1>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="../community/index.html">스터디그룹</a></li>
+                        <li><a href="../yarnCalc/index.html">실 계산기</a></li>
+                        <li><a href="../wishList/index.html">위시리스트</a></li>
+                        <li><a href="../myKnitting/index.html">나의 뜨개</a></li>
+                    </ul>
+                </nav>
+                <button class="m_nav">
+                    <img class="m_btn_open" src="../img/m_btn_open.png" alt="모바일_네비게이션_열기버튼_이미지">
+                    <img class="m_btn_close" src="../img/m_btn_close.png" alt="모바일_네비게이션_닫기버튼_이미지">
+                </button>
+            </header>
+        </div>
+     </header>
+
+     <section id="my_knit">
+        <div class="container">
+            <section class="my_knit">
+                <h3>나의 뜨개</h3>
+                <p class="subtit">작품제작을 기록하고 관리할 수 있어요.</p>
+
+                <div class="tracker_wrap clearfix">
+
+                    <!-- 왼쪽 사이드바 -->
+                    <article class="sidebar">
+                        <h2>나의 뜨개 목록</h2>
+                        <ul class="project_list">
+                            <!-- js 데이터 -->
+                             <!-- <li class="project_card" data-id="${project.id}">
+                                <h3 class="name">${project.name}</h3>
+                                <button class="btn_mini edit"><i class="fa-regular fa-pen-to-square"></i></button>
+                                <div class="progress_wrap">
+                                    <div class="info">
+                                        <span>전체진행률</span>
+                                        <span class="totalProgress">${project.totalProgress}%</span>
+                                    </div>
+                                    <span class="gauge">
+                                        <span style="width: ${project.totalProgress}%"></span>
+                                    </span>
+                                </div>
+                                <div class="goal">
+                                    <span>목표 <em class="goalDate">${dday}</em></span>
+                                    <span>오늘 <em class="goalTimePerDay">${timerText}</em></span>
+                                </div>
+                            </li> -->
+                        </ul>
+                        <button class="btn_big add"><i class="fa-solid fa-plus"></i> 뜨개 추가</button>
+                    </article>
+
+                    <!-- 오른쪽 상세 -->
+                    <ul class="detail">
+                        <!-- js 데이터 -->
+                        <li>
+                            <!-- <article class="basic">
+                                <h2 class="name">${project.name}</h2>
+                                <div class="time">
+                                    <span>오늘 뜨개 시간</span>
+                                    <span class="timer">00:00:00</span>
+                                    <div class="time_btn">
+                                        <button class="btn_small start"><i class="fa-solid fa-play"></i>시작</button>
+                                        <button class="btn_small puase"><i class="fa-solid fa-pause"></i>정지</button>
+                                        <button class="btn_small save">저장</button>
+                                        <button class="btn_small reset"><i class="fa-solid fa-arrow-rotate-right"></i>초기화</button>
+                                    </div>
+                                </div>
+                                <div class="progress_wrap">
+                                    <div class="info">
+                                        <span>전체진행률</span>
+                                        <span class="totalProgress">${project.totalProgress}%</span>
+                                    </div>
+                                    <span class="gauge">
+                                    <span style="width: ${project.totalProgress}%"></span>
+                                    </span>
+                                </div>
+                            </article> -->
+
+                            <article class="part_wrap">
+                                <h2>파트선택</h2>
+                                <div class="parts">
+                                <!-- ${project.parts.map((part, index) => `
+                                    <button class="p_name tab_btn" data-index="${index}">${part.name}</button>
+                                    <div class="p_cont tab_cont" data-index="${index}">
+                                        <div class="progress_wrap">
+                                            <div class="info">
+                                                <span>파트별 진행률</span>
+                                                
+                                                <span class="progress">${part.progress}%</span>
+                                            </div>
+                                            <span class="gauge">
+                                                <span style="width: ${part.progress}%"></span>
+                                            </span>
+                                        </div>
+                                        <div class="p_add">
+                                            <div class="row_add">
+                                                <span>단수추가
+                                                    <span class="currentRow current">${part.currentRow}<em class="goalRow goal"> / ${part.goalRow}단</em></span>
+                                                </span>
+                                                <div class="btn_num">
+                                                    <button class="btn_small minus"><i class="fa-solid fa-minus"></i></button>
+                                                    <input type="number" inputmode="numeric" value="1">
+                                                    <button class="btn_small plus"><i class="fa-solid fa-plus"></i></button>
+                                                </div>
+                                                <button class="btn_small add">추가</button>
+                                            </div>   
+                                            <div class="stitch_add">
+                                                <span>코수추가
+                                                    <span class="currentRow current">${part.currentStitch}<em class="goalRow goal"> / ${part.goalStitch}코</em></span>
+                                                </span>
+                                                <div class="btn_num">
+                                                    <button class="btn_small minus"><i class="fa-solid fa-minus"></i></button>
+                                                    <input type="number" inputmode="numeric" value="1">
+                                                    <button class="btn_small plus"><i class="fa-solid fa-plus"></i></button>
+                                                </div>
+                                                <button class="btn_small add">추가</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')} -->
+                                </div>
+                            </article>
+
+                            <!-- <article class="diary">
+                                <h2>뜨개일기</h2>
+
+                                <div class="diary_modal_wrap">
+                                    <div class="diary_modal">
+                                        <button class="diary_modal_close btn_mini"><i class="fa-solid fa-xmark"></i></button>
+                                        <h3>일기 쓰기</h3>
+                                        <div class="diary_form">
+                                            <input type="date" class="diary_date">
+                                            <div class="diary_img_wrap">
+                                                <input type="file" id="diary_img" class="diary_img btn_small" accept="image/*">
+                                                <span class="diary_file_name">선택된 파일 없음</span>
+                                                <label for="diary_img" class="img_add"><i class="fa-solid fa-camera"></i> 사진 추가</label>
+                                                <img class="diary_img_preview" src="" alt="미리보기">
+                                            </div>
+                                            <textarea class="diary_memo" placeholder="오늘의 뜨개 기록을 남겨보세요!" maxlength="200"></textarea>
+                                            <span class="memo_count">0 <em> / 200</em></span>
+                                        </div>
+                                        <button class="btn_big diary_save">저장</button>
+                                    </div>
+                                </div>
+
+                                <div class="calendar">
+                                    <div class="cal_btn">
+                                        <div class="btn_left">
+                                            <i class="fa-solid fa-angles-left"></i>
+                                            <i class="fa-solid fa-angle-left"></i>
+                                        </div>
+                                        <div class="btn_rigth">
+                                            <i class="fa-solid fa-angle-right"></i>
+                                            <i class="fa-solid fa-angles-right"></i>
+                                        </div>
+                                    </div>
+                                    <table>
+                                        <caption>7월</caption>
+                                        <thead>
+                                            <tr>
+                                                <th class="sun">일</th>
+                                                <th>월</th>
+                                                <th>화</th>
+                                                <th>수</th>
+                                                <th>목</th>
+                                                <th>금</th>
+                                                <th class="sat">토</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="sun">
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="sat">
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="sun">
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="sat">
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="sun">
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="sat">
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="sun">
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="sat">
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="sun">
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td>
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td class="sat">
+                                                    <div class="td_inner">
+                                                        <em class="date"></em>
+                                                        <div class="diary_pre">
+                                                            <img src="" alt="_뜨개기록_이미지">
+                                                            <span>일기보기</span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>  
+                                </div>
+                                <button class="btn_big add"><i class="fa-solid fa-plus"></i> 일기 쓰기</button>
+                            </article> -->
+                        </li> 
+                    </ul>
+
+                    <!-- 모달 -->
+                    <div class="modal_wrap">
+                        <div class="modal">
+                            <button class="modal_close btn_mini"><i class="fa-solid fa-xmark"></i></button>
+                            <!-- js 데이터 -->
+                            <article class="add_basic_wrap">
+                                <h2>새 작품 추가</h2>
+                                <div class="add_basic">
+                                    <input type="text" class="name" placeholder="작품이름">
+                                    <select class="category">
+                                        <option selected hidden>카테고리 선택</option>
+                                        <option>상의</option>
+                                        <option>하의</option>
+                                        <option>가방</option>
+                                        <option>모자</option>
+                                        <option>목도리</option>
+                                        <option>소품</option>
+                                        <option>기타</option>
+                                    </select>
+                                    <input type="date" class="startDate">
+                                </div>
+                            </article>
+                            <article class="add_part_wrap">
+                                <h2>파트 구성</h2>
+                                <div class="add_part">
+                                    <input type="text" class="parts_name" placeholder="파트이름">
+                                    <div class="btn_group">
+                                        <button class="btn_mini part_add"><i class="fa-solid fa-plus"></i></button>
+                                        <button class="btn_mini delete"><i class="fa-regular fa-trash-can"></i></button>
+                                    </div>
+                                    <input type="number" class="parts_goalRow" placeholder="목표 단수">
+                                    <input type="number" class="parts_goalStitch" placeholder="목표 코수">
+                                </div>
+                                
+                            </article>
+                            <article class="add_goal_wrap">
+                                <h2>목표 설정</h2>
+                                <div class="add_goal">
+                                    <div class="goal_date">
+                                        <span>목표일</span>
+                                        <input type="date" class="goalDate">
+                                    </div>
+                                    <div class="goal_time">
+                                        <span>하루 목표 시간(분)</span>
+                                        <div class="btn_num">
+                                            <button class="btn_small minus"><i class="fa-solid fa-minus"></i></button>
+                                            <input type="number" inputmode="numeric" value="1">
+                                            <button class="btn_small plus"><i class="fa-solid fa-plus"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </article>
+                            <article class="add_sg_wrap">
+                                <h2>챌린지 공유</h2>
+                                <div class="add_sg">
+                                    <span>스터디 그룹에 목표 공유하기</span>
+                                    <span class="swich"><span class="circle"></span></span>
+                                    <select>
+                                        <option selected hidden>그룹 선택</option>
+                                        <option>싸움짱</option>
+                                        <option>봄 뜨개 스터디</option>
+                                    </select>
+                                </div>
+                            </article>
+                            <button class="btn_big save">저장</button>
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+        </div>
+     </section>
+
+     <footer id="footer">
+        <div class="container">
+            <footer class="footer clearfix">
+                <div class="f_logo">
+                    <a href="../index.html"><img src="../img/f_logo.png" alt="로고_이미지"></a>
+                </div>
+                <div class="f_right">
+                    <div class="f_sns">
+                        <ul>
+                            <li><a href="https://open.kakao.com/o/sgzmq0Di" target="_blank"><i class="fa-solid fa-comment"></i></a></li>
+                            <li><a href="https://www.instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+                            <li><a href="https://www.youtube.com/" target="_blank"><i class="fa-brands fa-youtube"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="f_menu">
+                        <ul>
+                            <li><a href="#">회사소개</a></li>
+                            <li><a href="#">이용약관</a></li>
+                            <li><a href="#">개인정보처리방침</a></li>
+                            <li><a href="#">이용안내</a></li>
+                        </ul>
+                    </div> 
+                    <div class="f_copy">
+                        <p>COPYRIGHT HANCOLOG.ALL RIGHTS RESERVED.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+     </footer>
+
+     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+     <script src="./js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일기 쓰기 > 나의 뜨개 > 한코로그</title>
+    <link rel="stylesheet" href="../css/font.css">
+    <link rel="stylesheet" href="../css/all.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/vars.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/media.css">
+    <link rel="icon" href="../img/icon.png">
+</head>
+<body>
+    <header id="header"> 
+        <div class="container">
+            <header class="header">
+                <h1 class="logo">
+                    <a href="../index.html">
+                        <img src="../img/logo.png" alt="싸움짱_로고_이미지">
+                    </a>
+                </h1>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="../community/index.html">스터디그룹</a></li>
+                        <li><a href="../yarnCalc/index.html">실 계산기</a></li>
+                        <li><a href="../wishList/index.html">위시리스트</a></li>
+                        <li><a href="../myKnitting/index.html">나의 뜨개</a></li>
+                    </ul>
+                </nav>
+                <button class="m_nav">
+                    <img class="m_btn_open" src="../img/m_btn_open.png" alt="모바일_네비게이션_열기버튼_이미지">
+                    <img class="m_btn_close" src="../img/m_btn_close.png" alt="모바일_네비게이션_닫기버튼_이미지">
+                </button>
+            </header>
+        </div>
+     </header>
+
+    <section id="diary_add_page">
+        <div class="container">
+            <h3>나의 뜨개</h3>
+            <p class="subtit">작품에 관한 메모나 뜨개를 하면서 있었던 일을 기록해보세요.</p>
+
+            <a class="btn_back btn_small" id="back_btn"><i class="fa-solid fa-arrow-left"></i></a>
+            <h2>일기 쓰기</h2>
+            <div class="diary_form">
+                <input type="date" class="diary_date">
+                <div class="diary_img_wrap">
+                    <input type="file" id="diary_img" class="diary_img" accept="image/*">
+                    <span class="diary_file_name">선택된 파일 없음</span>
+                    <label for="diary_img" class="img_add btn_small">
+                        <i class="fa-solid fa-camera"></i> 사진 추가
+                    </label>
+                    <img class="diary_img_preview" src="" alt="미리보기">
+                </div>
+                <textarea class="diary_memo" placeholder="오늘의 뜨개 기록을 남겨보세요!" maxlength="200"></textarea>
+                <div class="count_wrap">
+                    <span class="memo_count">0</span>
+                    <em> / 200</em>
+                </div>
+            </div>
+            <button class="btn_big diary_save">저장</button>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <footer class="footer clearfix">
+                <div class="f_logo">
+                    <a href="../index.html"><img src="../img/f_logo.png" alt="로고_이미지"></a>
+                </div>
+                <div class="f_right">
+                    <div class="f_sns">
+                        <ul>
+                            <li><a href="https://open.kakao.com/o/sgzmq0Di" target="_blank"><i class="fa-solid fa-comment"></i></a></li>
+                            <li><a href="https://www.instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+                            <li><a href="https://www.youtube.com/" target="_blank"><i class="fa-brands fa-youtube"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="f_menu">
+                        <ul>
+                            <li><a href="#">회사소개</a></li>
+                            <li><a href="#">이용약관</a></li>
+                            <li><a href="#">개인정보처리방침</a></li>
+                            <li><a href="#">이용안내</a></li>
+                        </ul>
+                    </div> 
+                    <div class="f_copy">
+                        <p>COPYRIGHT HANCOLOG.ALL RIGHTS RESERVED.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+     </footer>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script>
+        // m_nav
+        $(".m_nav").click(function () {
+            $(".nav").toggleClass("on");
+            $(".m_nav").toggleClass("on");
+        })
+        let winW;
+        winSize();
+        function winSize() {
+            winW = $(window).width();
+            $(".nav").removeClass("on");
+            $(".m_nav").removeClass("on");
+        }
+        $(window).resize(function () { winSize() })
+
+        // URL에서 id, date 읽기
+        const params = new URLSearchParams(location.search)
+        const id = Number(params.get('id'))
+        const dateParam = params.get('date') // 일기보기에서 넘어온 경우
+
+        // localStorage에서 데이터 불러오기
+        const savedProjects = localStorage.getItem('projects')
+        const projects = savedProjects ? JSON.parse(savedProjects) : []
+        const project = projects.find(p => p.id === id)
+
+        if (!project) location.href = './index.html'
+
+        // 뒤로가기 버튼 - detail.html로
+        $('#back_btn').attr('href', `./detail.html?id=${id}`)
+
+        // 일기보기에서 넘어온 경우 기존 데이터 채우기
+        if (dateParam) {
+            const diary = project.diaries.find(d => d.date === dateParam)
+            if (diary) {
+                $('.diary_date').val(diary.date)
+                $('.diary_memo').val(diary.memo)
+                $('.memo_count').text(diary.memo.length)
+                if (diary.img) {
+                    $('.diary_img_preview').attr('src', diary.img).show()
+                    const imgName = diary.img.startsWith('data:')
+                        ? '기존 이미지'
+                        : diary.img.split('/').pop()
+                    $('.diary_file_name').text(imgName)
+                }
+            }
+        }
+
+        // 날짜 선택하면 기존 일기 불러오기
+        $('.diary_date').on('change', function() {
+            const date = $(this).val()
+            const diary = project.diaries.find(d => d.date === date)
+            if (diary) {
+                $('.diary_memo').val(diary.memo)
+                $('.memo_count').text(diary.memo.length)
+                if (diary.img) {
+                    $('.diary_img_preview').attr('src', diary.img).show()
+                    const imgName = diary.img.startsWith('data:')
+                        ? '기존 이미지'
+                        : diary.img.split('/').pop()
+                    $('.diary_file_name').text(imgName)
+                } else {
+                    $('.diary_img_preview').hide().attr('src', '')
+                    $('.diary_file_name').text('선택된 파일 없음')
+                }
+                alert('이 날짜에 작성된 일기가 있어요. 수정할 수 있어요!')
+            } else {
+                $('.diary_memo').val('')
+                $('.memo_count').text('0')
+                $('.diary_img_preview').hide().attr('src', '')
+                $('.diary_file_name').text('선택된 파일 없음')
+            }
+        })
+
+        // 사진 선택하면 미리보기
+        $('.diary_img').on('change', function() {
+            const fileName = $(this).val().split('\\').pop()
+            $('.diary_file_name').text(fileName)
+            const file = this.files[0]
+            if (!file) return
+            const reader = new FileReader()
+            reader.onload = function(e) {
+                $('.diary_img_preview').attr('src', e.target.result).show()
+            }
+            reader.readAsDataURL(file)
+        })
+
+        // 텍스트 카운트
+        $('.diary_memo').on('input', function() {
+            $('.memo_count').text($(this).val().length)
+        })
+
+        // 저장
+        $('.diary_save').click(function() {
+            const date = $('.diary_date').val()
+            const memo = $('.diary_memo').val()
+            const img = $('.diary_img_preview').attr('src') || ''
+
+            if (!date) { alert('날짜를 선택해주세요!'); return }
+            if (!memo.trim()) { alert('내용을 입력해주세요!'); return }
+
+            const existing = project.diaries.findIndex(d => d.date === date)
+            if (existing !== -1) {
+                project.diaries[existing] = {
+                    id: project.diaries[existing].id,
+                    date, memo, img
+                }
+            } else {
+                project.diaries.push({ id: Date.now(), date, memo, img })
+            }
+
+            localStorage.setItem('projects', JSON.stringify(projects))
+            location.href = `./detail.html?id=${id}`
+        })
+    </script>
+</body>
+</html>

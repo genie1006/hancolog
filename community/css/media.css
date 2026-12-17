@@ -1,0 +1,185 @@
+@media (max-width:1210px) {}
+
+@media (max-width:1024px) {
+    /* sg_post */
+    .sg_post .post_wrap .post_card .post_img{
+        height: 120px;
+    }
+}
+
+@media (max-width:960px) {
+    #my_study{margin: 30px 0;}
+    #sg_board{
+        padding: 30px 0;
+    }
+    #goal_mem{
+        margin-bottom: 50px;
+    }
+    #sg_notice{
+        margin-bottom: 50px;
+    }
+    #sg_post{}
+    #reco_study{
+        margin: 30px 0;
+    }
+
+    /* my_study */
+    .my_study .sg_wrap .sg_card img{
+        width: 65px;
+        height: 65px;
+    }
+    /* goal_mem */
+    .goal_mem .goal_wrap .goal_member img{
+        width: 65px;
+        height: 65px;
+    }
+    /* sg_notice */
+    .sg_notice .notice_wrap .notice_card .notice_info{
+        /* width: 70%; */
+    }
+    .sg_notice .notice_wrap .notice_card .notice_meta{
+        /* width: 25%; */
+        flex-wrap: wrap;
+        justify-content: right;
+    }
+    .sg_notice .notice_wrap .notice_card .notice_meta img{
+        width: 20px;
+        height: 20px;
+        margin-right: 5px;
+    }
+    /* sg_post */
+    .sg_post .post_wrap .post_card{
+        display: none;
+        width: 100%;
+    }
+    .sg_post .post_wrap .post_card:nth-of-type(1), .sg_post .post_wrap .post_card:nth-of-type(2), .sg_post .post_wrap .post_card:nth-of-type(3){display: flex;}
+    .sg_post .post_wrap .post_card:nth-of-type(2n){
+        float: left;
+    }
+    .sg_post .post_wrap .post_card .post_info{
+        width: 70%;
+    }
+    .sg_post .post_wrap .post_card .post_info .post_meta > img{
+        width: 20px;
+        height: 20px;
+    }
+    /* reco_study */
+    .reco_study .reco_wrap .reco_card{
+        width: 190px;
+    }
+    .reco_study .reco_wrap .reco_card .img_btn img{
+        width: 65px;
+        height: 65px;
+    }
+    /* register */
+    .register{
+        width: 70%;
+        padding: 30px;
+    }
+    .register .register_close{
+        top: 30px;
+        right: 30px;
+    }
+    .register .register_wrap .register_card .register_form .register_img_wrap .register_img_preview {
+        width: 65px;
+        height: 65px;
+    }
+    .register .register_wrap .register_card .register_form .register_img_wrap .img_add_group{
+        width: calc(100% - 81px);
+    }
+    .register .register_wrap .register_card .register_form .register_img_wrap .img_add_group .img_add{
+        line-height: 36px;
+    }
+    .register .register_wrap .register_card .register_form .register_img_wrap .img_add_group .register_file_name{
+        height: 36px;
+    }
+}
+
+@media (max-width:768px) {}
+
+@media (max-width:600px) {
+    /* sg_post */
+    .sg_post .post_wrap .post_card .post_info{
+        width: 60%;
+    }
+    .sg_post .post_wrap .post_card .post_img{
+        height: 100px;
+    }
+}
+
+@media (max-width:480px) {
+    #my_study{margin: 15px 0;}
+    #sg_board{
+        padding: 15px 0;
+    }
+    #goal_mem{
+        margin-bottom: 25px;
+    }
+    #sg_notice{
+        margin-bottom: 25px;
+    }
+    #sg_post{}
+    #reco_study{
+        margin: 15px 0;
+    }
+    /* my_study */
+    .my_study .sg_wrap .sg_card img{
+        width: 50px;
+        height: 50px;
+    }
+    /* goal_mem */
+    .goal_mem .goal_wrap .goal_member img{
+        width: 50px;
+        height: 50px;
+    }
+    /* sg_notice */
+    .sg_notice .notice_wrap .notice_card .notice_info{
+        width: 70%;
+    }
+    .sg_notice .notice_wrap .notice_card .notice_meta{
+        width: 25%;
+    }
+    .sg_notice .notice_wrap .notice_card .notice_meta img{
+        width: 15px;
+        height: 15px;
+    }
+    /* sg_post */
+    .sg_post .post_wrap .post_card .post_info{
+        width: 55%;
+    }
+    .sg_post .post_wrap .post_card .post_img{
+        height: 75px;
+    }
+    /* reco_study */
+    .reco_study .reco_wrap .reco_card{
+        width: 170px;
+    }
+    .reco_study .reco_wrap .reco_card .img_btn img{
+        width: 50px;
+        height: 50px;
+    }
+    /* register */
+    .register{
+        padding: 15px;
+        width: 85%;
+    }
+    .register .register_close{
+        top: 15px;
+        right: 15px;
+    }
+    .register .register_wrap .register_card .register_form .register_img_wrap .register_img_preview {
+        width: 50px;
+        height: 50px;
+    }
+    .register .register_wrap .register_card .register_form .register_img_wrap .img_add_group{
+        width: calc(100% - 64px);
+    }
+    .register .register_wrap .register_card .register_form .register_img_wrap .img_add_group .img_add{
+        line-height: 32px;
+    }
+    .register .register_wrap .register_card .register_form .register_img_wrap .img_add_group .register_file_name{
+        height: 32px;
+    }
+}
+
+@media (max-width:320px) {}

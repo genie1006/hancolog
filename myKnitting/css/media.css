@@ -1,0 +1,109 @@
+@media (max-width:1210px) {
+    
+}
+
+@media (max-width:1024px) {}
+@media (max-width:960px) {
+    .my_knit{margin-top: 30px;}
+    /* sidebar 뜨개 목록 */
+    .sidebar{
+        margin-bottom: 60px;
+    }
+    /* detail 상세 데이터 */
+    /* detail.html 용 */
+    #detail_page{
+        min-height: 1400px;
+        margin-top: 30px;
+    }
+    #diary_add_page{
+        margin-top: 20px;
+    }  
+    #detail_page .btn_back{
+        right: 30px;
+    }
+    .detail .part_wrap .parts{
+        height: 280px;
+    }
+    /* 일기추가 */
+    /* diary-add.html 용 */
+    #diary_add_page{
+        margin-top: 30px;
+    }
+    #diary_add_page .btn_back{
+        right: 30px;
+    }
+    .diary_form .diary_img_wrap .diary_file_name{
+        height: 36px;
+    }
+    .diary_form .diary_img_wrap .img_add{
+        line-height: 36px;
+    }
+    /* 작품추가 */
+    /* add.html 용 */
+    #add_page{
+        margin-top: 30px;
+    }
+    #add_page .btn_back{
+        right: 30px;
+    }
+}
+
+@media (max-width:768px) {
+    /* 페이지로 띄우기 */
+    .my_knit .detail { display: none; }
+    .my_knit .modal_wrap { display: none !important;}
+    /* sidebar 뜨개 목록 */
+    .sidebar{
+        width: 100%;
+    }
+    /* detail 상세 데이터 */
+    .detail{
+        width: 100%;
+    }
+}
+
+@media (max-width:600px) {}
+
+@media (max-width:480px) {
+    .my_knit{margin-top: 15px;}
+    /* sidebar 뜨개 목록 */
+    .sidebar{
+        margin-bottom: 30px;
+    }
+    /* detail 상세 데이터 */
+    /* detail.html 용 */
+    #detail_page{
+        min-height: 1250px;
+        margin-top: 15px;
+    }
+    #detail_page .btn_back{
+        right: 15px;
+    }
+    .detail .part_wrap .parts{
+        height: 250px;
+    }
+    /* 일기추가 */
+    /* diary-add.html 용 */
+    #diary_add_page{
+        margin-top: 15px;
+    }
+    #diary_add_page .btn_back{
+        right: 15px;
+    }
+    .diary_form .diary_img_wrap .diary_file_name{
+        height: 32px;
+    }
+    .diary_form .diary_img_wrap .img_add{
+        line-height: 32px;
+    }
+    /* 작품추가 */
+    /* add.html 용 */
+    #add_page{
+        margin-top: 15px;
+    }
+    #add_page .btn_back{
+        right: 15px;
+    }
+}
+
+@media (max-width:320px) {}

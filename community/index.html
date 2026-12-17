@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>커뮤니티 > 한코로그</title>
+    <link rel="stylesheet" href="../css/font.css">
+    <link rel="stylesheet" href="../css/all.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/vars.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/media.css">
+    <link rel="icon" href="../img/icon.png">
+</head> 
+<body>
+     <header id="header"> 
+        <div class="container">
+            <header class="header">
+                <h1 class="logo">
+                    <a href="../index.html">
+                        <img src="../img/logo.png" alt="싸움짱_로고_이미지">
+                    </a>
+                </h1>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="../community/index.html">스터디그룹</a></li>
+                        <li><a href="../yarnCalc/index.html">실 계산기</a></li>
+                        <li><a href="../wishList/index.html">위시리스트</a></li>
+                        <li><a href="../myKnitting/index.html">나의 뜨개</a></li>
+                    </ul>
+                </nav>
+                <button class="m_nav">
+                    <img class="m_btn_open" src="../img/m_btn_open.png" alt="모바일_네비게이션_열기버튼_이미지">
+                    <img class="m_btn_close" src="../img/m_btn_close.png" alt="모바일_네비게이션_닫기버튼_이미지">
+                </button>
+            </header>
+        </div>
+     </header>
+
+     <section id="my_study">
+        <div class="container">
+            <section class="my_study">
+                <h3>스터디 그룹</h3>
+                <p class="subtit">함께 뜨고 함께 목표를 달성해요.</p>
+
+                <h2>나의 스터디 그룹</h2>
+                <div class="swiper sg_swiper">
+                    <div class="swiper-wrapper sg_wrap">
+                        <!-- js 채우기 -->
+                        <!-- <article class="sg_card">
+                            <div class="sg_info">
+                                <h3>싸움짱</h3>
+                                <p>
+                                    <span>새 글 <em>3</em>개</span>
+                                    <span>멤버 <em>8</em>명</span>
+                                </p>
+                            </div>
+                            <img src="./img/study1.png" alt="싸움짱_그룹_프로필이미지">
+                        </article> -->
+                        <!-- <article class="sg_card">
+                            <div class="sg_info">
+                                <i class="fa-solid fa-plus"></i>
+                                <p>
+                                    <span>그룹 추가하기</span>
+                                </p>
+                            </div>
+                        </article>  -->
+                    </div>
+                </div>
+            </section>
+        </div>
+     </section>
+
+     <section id="sg_board">
+
+        <section id="goal_mem">
+            <div class="container">
+                <section class="goal_mem">
+                    <h2>목표달성 뜨개러 <em>오늘 목표를 달성한 멤버</em></h2>
+                    <div class="swiper goal_swiper">
+                        <div class="swiper-wrapper goal_wrap">
+                            <!-- js 데이터 -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <section id="sg_notice">
+            <div class="container">
+                <section class="sg_notice">
+                    <h2>공지사항</h2>
+                    <div class="notice_wrap"></div>
+                </section>
+            </div>
+        </section>
+
+        <section id="sg_post">
+            <div class="container">
+                <section class="sg_post">
+                    <h2>자유 게시판</h2>
+                    <div class="post_wrap clearfix"></div>
+                </section>
+            </div>
+        </section>
+
+     </section>  
+     
+     <section id="reco_study">
+        <div class="container">
+            <section class="reco_study">
+                <h2>나의 스터디 그룹</h2>
+                <div class="swiper reco_swiper">
+                    <div class="swiper-wrapper reco_wrap">
+                        <article class="swiper-slide reco_card" data-id="101">
+                            <div class="img_btn">
+                                <img src="./img/study6.png" alt="대바늘연구소_프로필이미지">
+                                <button class="btn_small">가입하기</button>
+                            </div>
+                            <h4>대바늘연구소</h4>
+                            <p>
+                                <span>대바늘 기법을 연구하고 공유하는 모입입니다.</span>
+                                <span>멤버 32명</span>
+                            </p>
+                        </article>
+                        <article class="swiper-slide reco_card" data-id="102">
+                            <div class="img_btn">
+                                <img src="./img/study7.png" alt="실결_프로필이미지">
+                                <button class="btn_small">가입하기</button>
+                            </div>
+                            <h4>실결</h4>
+                            <p>
+                                <span>감성 가득 담아 분위기있는 작품들 공유해요.</span>
+                                <span>멤버 18명</span>
+                            </p>
+                        </article>
+                        <article class="swiper-slide reco_card" data-id="103">
+                            <div class="img_btn">
+                                <img src="./img/study8.png" alt="뜨개초보_프로필이미지">
+                                <button class="btn_small">가입하기</button>
+                            </div>
+                            <h4>뜨개초보</h4>
+                            <p>
+                                <span>처음 시작하시는 분들 부담없이 같이 공부해보아요.</span>
+                                <span>멤버 115명</span>
+                            </p>
+                        </article>
+                        <article class="swiper-slide reco_card" data-id="104">
+                            <div class="img_btn">
+                                <img src="./img/study9.png" alt="니팅클럽_프로필이미지">
+                                <button class="btn_small">가입하기</button>
+                            </div>
+                            <h4>니팅클럽</h4>
+                            <p>
+                                <span>부담없이 도안공유하실 분</span>
+                                <span>멤버 68명</span>
+                            </p>
+                        </article>
+                        <article class="swiper-slide reco_card"  data-id="105">
+                            <div class="img_btn">
+                                <img src="./img/study10.png" alt="실마루_프로필이미지">
+                                <button class="btn_small">가입하기</button>
+                            </div>
+                            <h4>실마루</h4>
+                            <p>
+                                <span>좋은 실 정보 공유,공구합니다</span>
+                                <span>멤버 388명</span>
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+     </section>
+
+     <aside class="register">
+        <h2>스터디 그룹 가입하기</h2>
+        <button class="register_close btn_mini"><i class="fa-solid fa-xmark"></i></button>
+
+        <div class="register_wrap">
+            <div class="register_card">
+                <div class="reg_sg_info">
+                    <h4>대바늘연구소</h4>
+                    <span>대바늘 기법을 연구하고 공유하는 모입입니다.</span>
+                </div>
+                <div class="register_form">
+                    <input type="text" class="register_name" placeholder="닉네임">
+                    <div class="register_img_wrap">
+                        <input type="file" id="register_img" class="register_img" accept="image/*">
+                        <img class="register_img_preview" src="./img/profile_basic.png" alt="미리보기">
+                        <div class="img_add_group">
+                            <label for="register_img" class="img_add btn_small">
+                                <i class="fa-solid fa-camera"></i> 사진 추가
+                            </label>
+                            <span class="register_file_name">선택된 파일 없음</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn_small register_save">가입하기</button>
+            </div>
+        </div>
+    </aside>
+
+     <footer id="footer">
+        <div class="container">
+            <footer class="footer clearfix">
+                <div class="f_logo">
+                    <a href="../index.html"><img src="../img/f_logo.png" alt="로고_이미지"></a>
+                </div>
+                <div class="f_right">
+                    <div class="f_sns">
+                        <ul>
+                            <li><a href="https://open.kakao.com/o/sgzmq0Di" target="_blank"><i class="fa-solid fa-comment"></i></a></li>
+                            <li><a href="https://www.instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+                            <li><a href="https://www.youtube.com/" target="_blank"><i class="fa-brands fa-youtube"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="f_menu">
+                        <ul>
+                            <li><a href="#">회사소개</a></li>
+                            <li><a href="#">이용약관</a></li>
+                            <li><a href="#">개인정보처리방침</a></li>
+                            <li><a href="#">이용안내</a></li>
+                        </ul>
+                    </div> 
+                    <div class="f_copy">
+                        <p>COPYRIGHT HANCOLOG.ALL RIGHTS RESERVED.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+     </footer>
+
+     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+     <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+     <script src="./js/script.js"></script>
+    
+</body>
+</html>

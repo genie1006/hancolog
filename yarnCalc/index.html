@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>실 계산기 > 한코로그</title>
+    <link rel="stylesheet" href="../css/font.css">
+    <link rel="stylesheet" href="../css/all.css">
+    <link rel="stylesheet" href="../css/reset.css">
+    <link rel="stylesheet" href="../css/vars.css">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/media.css">
+    <link rel="icon" href="../img/icon.png">
+</head> 
+<body>
+     <header id="header"> 
+        <div class="container">
+            <header class="header">
+                <h1 class="logo">
+                    <a href="../index.html">
+                        <img src="../img/logo.png" alt="싸움짱_로고_이미지">
+                    </a>
+                </h1>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="../community/index.html">스터디그룹</a></li>
+                        <li><a href="../yarnCalc/index.html">실 계산기</a></li>
+                        <li><a href="../wishList/index.html">위시리스트</a></li>
+                        <li><a href="../myKnitting/index.html">나의 뜨개</a></li>
+                    </ul>
+                </nav>
+                <button class="m_nav">
+                    <img class="m_btn_open" src="../img/m_btn_open.png" alt="모바일_네비게이션_열기버튼_이미지">
+                    <img class="m_btn_close" src="../img/m_btn_close.png" alt="모바일_네비게이션_닫기버튼_이미지">
+                </button>
+            </header>
+        </div>
+     </header>
+
+     <section id="yarn_calc">
+        <div class="container">
+            <section class="yarn_calc">
+                <h3>실 양 계산기</h3>
+                <p class="subtit">작품에 필요한 실의 양을 계산할 수 있어요.</p>
+
+                <div class="calc_wrap">
+                    <div class="wrap_left">
+                        <section class="type_wrap">
+                            <h2>작품 정보 입력</h2>
+                            <!-- 작품 종류 -->
+                            <select class="calc_type">
+                                <option selected hidden>작품 종류</option>
+                                <option>상의</option>
+                                <option>하의</option>
+                                <option>모자</option>
+                                <option>가방</option>
+                                <option>목도리, 기타</option>
+                            </select>
+
+                            <!-- 사이즈 입력 (JS가 채워줌) -->
+                            <div class="size_wrap"></div>
+                        </section>
+
+                        <section class="ball_wrap">
+                            <h2>실 정보 입력</h2>
+                            <!-- 실 두께 -->
+                            <select class="calc_thick">
+                                <option selected hidden>두께 선택</option>
+                                <option>3mm</option>
+                                <option>5mm</option>
+                                <option>7mm</option>
+                                <option>9mm</option>
+                            </select>
+
+                            <!-- 실 정보 -->
+                            <div class="ball_info">
+                                <div>
+                                    <label>1볼 무게 (g)</label>
+                                    <input type="number" class="ball_weight" placeholder="ex. 50">
+                                </div>
+                                <div>
+                                    <label>1볼 길이 (m)</label>
+                                    <input type="number" class="ball_length" placeholder="ex. 200">
+                                </div>
+                            </div>
+                        </section>
+                        
+
+                        <button class="calc_btn btn_big">계산하기</button>
+                    </div>
+
+                    <div class="wrap_right">
+                        <div class="result_wrap">
+                            <h2>필요한 실(볼) 개수</h2>
+                            <div class="result_card">
+                                <!-- 결과 (JS가 채워줌) -->
+                            </div>
+                        </div>
+
+                        <div class="calc_notice">
+                            <h2>유의사항</h2>
+                            <ul>
+                                <li>실 두께, 뜨는 방식, 개인 텐션에 따라 실제 사용량이 달라질 수 있어요.</li>
+                                <li>계산값은 평균 경험치 기반으로 약 ±10% 오차가 발생할 수 있어요.</li>
+                                <li>실은 같은 염색 로트(Lot)로 넉넉하게 구매하는 걸 추천해요.</li>
+                                <li>복잡한 무늬나 배색 작품은 실 소모량이 더 많을 수 있어요.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="container">
+            <footer class="footer clearfix">
+                <div class="f_logo">
+                    <a href="../index.html"><img src="../img/f_logo.png" alt="로고_이미지"></a>
+                </div>
+                <div class="f_right">
+                    <div class="f_sns">
+                        <ul>
+                            <li><a href="https://open.kakao.com/o/sgzmq0Di" target="_blank"><i class="fa-solid fa-comment"></i></a></li>
+                            <li><a href="https://www.instagram.com/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+                            <li><a href="https://www.youtube.com/" target="_blank"><i class="fa-brands fa-youtube"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="f_menu">
+                        <ul>
+                            <li><a href="#">회사소개</a></li>
+                            <li><a href="#">이용약관</a></li>
+                            <li><a href="#">개인정보처리방침</a></li>
+                            <li><a href="#">이용안내</a></li>
+                        </ul>
+                    </div> 
+                    <div class="f_copy">
+                        <p>COPYRIGHT HANCOLOG.ALL RIGHTS RESERVED.</p>
+                    </div>
+                </div>
+            </footer>
+        </div>
+     </footer>
+
+     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+     <script src="./js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,618 @@
+@charset "utf-8";
+
+
+*, *::before, *::after{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+a{
+    text-decoration: none;
+}
+img, video{
+    width: 100%;
+    display: block;
+}
+dl,ul,li,ol,menu{
+    list-style: none;
+}
+em,address{
+    font-style: normal;
+}
+button{
+    border: none;
+}
+h1,h2,h3,h4,h5,h6{
+    font-weight: normal;
+}
+h2{
+    font-size: 1.2rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+h3{
+    font-size: 2rem;
+    font-family: var(--titleFont);
+    color: var(--black);
+    position: relative;
+    padding-left: 1rem;
+}
+h3::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0.3rem;
+    height: 1.4rem;
+    background: var(--mainText_color);
+    border-radius: 3px;
+}
+.subtit{
+    color: var(--black);
+    font-size: 1rem;
+    font-family: var(--titleFont);
+    margin-bottom: 50px;
+    padding-left: 1.2rem;
+}
+
+
+.clearfix::before, .clearfix::after{
+    content: "";
+    display: block;
+    clear: both;
+}
+.container{
+    width: 1300px;
+    margin: 0 auto;
+    padding: 0 50px;
+    position: relative;
+}
+
+/* IR 효과 */
+.ir_pm {display:block; overflow:hidden; font-size:0; line-height:0; text-indent:-9999px;} /* 의미있는 이미지의 대체 텍스트를 제공하는 경우(Phark Method) */
+.ir_wa {display:block; overflow:hidden; position:relative; z-index:-1; width:100%; height: 100%;} /* 의미있는 이미지의 대체 텍스트로 이미지가 없어도 대체 텍스트를 보여주고자 할 때(WA IR) */
+.ir_su {overflow: hidden; position:absolute; width:0; height:0; line-height:0; text-indent:-9999px;} /* 대체 텍스트가 아닌 접근성을 위한 숨김 텍스트를 제공할 때 */
+
+/* 입력창 */
+input{
+    height: 40px;
+    background-color: var(--subBg500);
+    border: 1px solid var(--subBg300);
+    border-radius: 5px;
+    color: var(--mainText_color);
+    font-size: 0.7rem;
+    font-weight: 400;
+    font-family: var(--mainFont);
+}
+/* 셀렉트 */
+select{
+    width: 100%;
+    height: 40px;
+    padding: 0.5rem;
+    background-color: var(--subBg500);
+    border: 1px solid var(--subBg300);
+    border-radius: 5px;
+    color: var(--mainText_color);
+    cursor: pointer;
+    font-size: 0.7rem;
+    font-weight: 400;
+    font-family: var(--mainFont); 
+}
+
+/* 버튼 */
+/* 탭버튼 */
+.tab_btn{
+    height: 32px;
+    padding: 0 1rem;
+    background-color: transparent;
+    border: 1px solid var(--mainText_color);
+    color: var(--mainText_color);
+    font-size: 0.7rem;
+    font-weight: 400;
+    border-radius: 16px;
+    margin-right: 2px;
+    cursor: pointer;
+}
+.tab_btn.active {
+    background-color: var(--subBg600);
+    border: 1px solid var(--subBg200);
+    color: var(--subBg500);
+    font-weight: 500;
+}
+.tab_btn:hover {
+    background-color: var(--subBg300);
+    border: 1px solid var(--subBg200);
+    color: var(--subBg500);
+    font-weight: 500;
+}
+
+/* 버튼_대 */
+.btn_big{
+    display: inline-block;
+    width: 100%;
+    height: 48px;
+    background-color: transparent;
+    border: 1px solid var(--mainText_color);
+    color: var(--mainText_color);
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.btn_big:hover{
+    background-color: var(--subBg600);
+    color: var(--subBg500);
+}
+/* 버튼_중 */
+.btn_mid{
+    display: inline-block;
+    width: 48%;
+    height: 48px;
+    background-color: transparent;
+    border: 1px solid var(--mainText_color);
+    color: var(--mainText_color);
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn_mid:hover{
+    background-color: var(--subBg600);
+    color: var(--subBg500);
+}
+/* 버튼_소 */
+.btn_small{
+    display: inline-block;
+    height: 40px;
+    padding: 0 1rem;
+    background-color: var(--subBg200);
+    color: var(--mainText_color);
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn_small:hover{
+    background-color: var(--subBg600);
+    color: var(--subBg500);
+}
+/* 버튼_미니 */
+.btn_mini{
+    display: inline-block;
+    height: 32px;
+    width: 32px;
+    background-color: var(--subBg600);
+    border: 1px solid var(--subBg4   00);
+    color: var(--subBg500);
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn_mini:hover{
+    background-color: var(--subBg500);
+    color: var(--subBg600);
+}
+/* 수량추가버튼 */
+.btn_num{
+    display: flex;
+    justify-content: right;
+}
+.btn_num button:first-child{
+    border-radius: 5px 0 0 5px;
+}
+.btn_num button:last-child{
+    border-radius: 0 5px 5px 0;
+}
+.btn_num input{
+    width: 3.5rem;
+    height: 40px;
+    background-color: transparent;
+    border: 1px solid var(--subBg200);
+    text-align: center;
+    padding: 0.5rem;
+    color: var(--mainText_color);
+    font-weight: 600;
+    font-size: 0.8rem;
+    border-radius: 0;
+}
+
+/* 진행률 */
+.progress_wrap{}
+.progress_wrap .info{
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 1rem;
+}
+.progress_wrap .info > span{
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.progress_wrap .gauge{
+    display: block;
+    width: 100%;
+    height: 25px;
+    border-radius: 12px;
+    background-color: var(--subBg500);
+}
+.progress_wrap .gauge > span{
+    display: block;
+    height: 25px;
+    border-radius: 12px;
+    background-color: var(--subBg300);
+}
+
+/* 스위치 */
+.swich{
+    display: block;
+    width: 38px;
+    height: 22px;
+    border-radius: 11px;
+    background-color: var(--subBg100);
+    padding: 2px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.swich .circle{
+    display: block;
+    width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    background-color: var(--subBg500);
+    transition: 0.3s;
+}
+.swich.on{
+    background-color: var(--subBg600);
+}
+.swich.on .circle{
+    background-color: var(--subBg100);
+    transform: translateX(16px);
+}
+
+
+/* header */
+#header{
+    background-color: var(--subBg500);
+}
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* logo */
+.header .logo{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.header .logo a{
+    display: block;
+    width: fit-content;
+    height: 100px;
+    padding: 5% 0;
+}
+.header .logo a img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* navigation */
+.header .nav{}
+.header .nav ul{}
+.header .nav ul li{
+    display: inline-block;
+    margin: 0 1rem;
+}
+.header .nav ul li a{
+    display: block;
+    padding: 0 1rem;
+    font-family: var(--titleFont);
+    font-size: 1.5rem;
+    color: var(--black);
+}
+/* m_nav */
+.header .m_nav{
+    display: none;
+}
+.header .m_nav img{
+    width: 2rem;
+    height: 1.5rem;
+    cursor: pointer;
+}
+.header .m_nav .m_btn_open{
+    display: block;
+}
+.header .m_nav .m_btn_close{
+    display: none;
+}
+.header .m_nav.on .m_btn_open{
+    display: none;
+}
+.header .m_nav.on .m_btn_close{
+    display: block;
+}
+
+/* footer */
+#footer{
+    background-color: var(--subBg600);
+}
+.footer{
+    padding: 50px;
+}
+.footer .f_logo{
+    float: left;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.footer .f_logo img{
+    width: fit-content;
+    height: 120px;
+    object-fit: contain;
+    object-position: center;
+}
+.footer .f_right{
+    float: right;
+    width: 60%;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.footer .f_right .f_sns{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.footer .f_right .f_sns ul{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 50%;
+}
+.footer .f_right .f_sns ul li{}
+.footer .f_right .f_sns ul li a{}
+.footer .f_right .f_sns ul li a i{
+    font-size: 1.5rem;
+    color: var(--subBg500);
+    font-weight: 400;
+}
+.footer .f_right .f_menu{}
+.footer .f_right .f_menu ul{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+.footer .f_right .f_menu ul li{}
+.footer .f_right .f_menu ul li a{
+    font-size: 0.6rem;
+    color: var(--subBg500);
+    font-weight: 400;
+}
+.footer .f_right .f_copy{
+    text-align: center;
+}
+.footer .f_right .f_copy p{
+    font-size: 0.55rem;
+    color: var(--subBg500);
+    font-weight: 200;
+}
+
+
+@media (max-width:1210px) {
+    .container{
+        width: 100%;
+    }
+}
+
+@media (max-width:1024px) {
+    .container{
+        padding: 0 30px;
+    }
+}
+
+@media (max-width:960px) {
+    .container{
+        padding: 0 20px;
+    }
+    /* header */
+    .header{position: relative;}
+    .header .logo a{
+        height: 60px;
+    }
+    .header .nav{
+        display: none;
+        position: absolute;
+        top: 60px;
+        right: -20px;
+        z-index: 1000;
+    }
+    .header .nav.on{
+        display: block;
+    }
+    .header .nav ul li{
+        background-color: var(--subBg500);
+        display: block;
+        margin: 0px;
+        text-align: center;
+    }
+    .header .nav ul li a{
+        padding: 0.5rem 2rem;
+    }
+    .header .m_nav{
+        display: block;
+    }
+
+
+    /* footer */
+    .footer{
+        padding: 30px;
+    }
+    .footer .f_logo img{
+        height: 70px;
+    }
+    .footer .f_right{
+        height: 70px;
+    }
+
+    /* subtit */
+    .subtit{
+        margin-bottom: 30px;
+    }
+    /* 입력창 */
+    input{
+        height: 36px;
+    }
+    /* 셀렉트 */
+    select{
+        height: 36px;
+    }
+
+    /* 버튼 */
+    /* 버튼_대 */
+    .btn_big{
+        height: 44px;
+    }
+    /* 버튼_중 */
+    .btn_mid{
+        height: 44px;
+    }
+    /* 버튼_소 */
+    .btn_small{
+        height: 36px;
+    }
+    /* 버튼_미니 */
+    .btn_mini{
+        height: 32px;
+        width: 32px;
+    }
+    /* 수량추가버튼 */
+    .btn_num input{
+        height: 36px;
+    }
+
+    /* 진행률 */
+    .progress_wrap .gauge{
+        height: 22px;
+        border-radius: 11px;
+    }
+    .progress_wrap .gauge > span{
+        height: 22px;
+        border-radius: 11px;
+    }
+}
+
+@media (max-width:480px) {
+    .container{
+        padding: 0 16px;
+    }
+
+    /* header */
+    .header .logo a{
+        height: 44px;
+    }
+    .header .nav{
+        top: 44px;
+        right: -16px;
+    }
+
+    /* footer */
+    .footer{
+        padding: 15px;
+        position: relative;
+    }
+    .footer .f_logo{
+        width: 49%;
+    }
+    .footer .f_logo img{
+        height: 50px;
+    }
+    .footer .f_right{
+        width: 100%;
+        height: 50px;
+        clear: both;
+        margin-top: 15px;
+    }
+    .footer .f_right .f_sns{
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 49%;
+        height: 50px;
+    }
+    .footer .f_right .f_sns ul{
+        width: 80%;
+    }
+
+    /* subtit */
+    .subtit{
+        margin-bottom: 20px;
+    }
+    /* 입력창 */
+    input{
+        height: 32px;
+    }
+    /* 셀렉트 */
+    select{
+        height: 32px;
+    }
+
+    /* 버튼 */
+    /* 탭버튼 */
+    .tab_btn{
+        height: 28px;
+        border-radius: 14px;
+    }
+    /* 버튼_대 */
+    .btn_big{
+        height: 40px;
+    }
+    /* 버튼_중 */
+    .btn_mid{
+        height: 40px;
+    }
+    /* 버튼_소 */
+    .btn_small{
+        height: 32px;
+    }
+    /* 버튼_미니 */
+    .btn_mini{
+        height: 28px;
+        width: 28px;
+    }
+    /* 수량추가버튼 */
+    .btn_num input{
+        height: 32px;
+    }
+
+    /* 진행률 */
+    .progress_wrap .gauge{
+        height: 18px;
+        border-radius: 9px;
+    }
+    .progress_wrap .gauge > span{
+        height: 18px;
+        border-radius: 9px;
+    }
+
+    /* 스위치 */
+    .swich{
+        width: 34px;
+        height: 20px;
+        border-radius: 10px;
+    }
+    .swich .circle{
+        width: 16px;
+        height: 16px;
+        border-radius: 9px;
+    }
+    .swich.on .circle{
+        transform: translateX(14px);
+    }
+}
+
+

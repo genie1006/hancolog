@@ -1,0 +1,571 @@
+@charset "utf-8";
+/* header */
+.header .nav ul li:nth-of-type(4) a{
+    color: var(--subText_color);
+}
+.header .nav ul li a:hover{
+    color: var(--mainText_color);
+}
+
+/* my_knit */
+#my_knit{}
+.my_knit{margin-top: 50px;}
+.my_knit .tracker_wrap{}
+
+/* sidebar 뜨개 목록 */
+.sidebar{
+    width: 45%;
+    margin-bottom: 100px;
+    float: left;
+}
+.sidebar .project_list{}
+.sidebar .project_list .project_card{
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--subBg100);
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    position: relative;
+    cursor: pointer;
+}
+.sidebar .project_list .project_card.active{
+    background-color: var(--subBg400);
+    border: 1px solid var(--subBg300);
+}
+.sidebar .project_list .project_card:hover{
+    background-color: var(--subBg200);
+}
+.sidebar .project_list .project_card .name{
+    font-family: var(--titleFont);
+    color: var(--black);
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+}
+.sidebar .project_list .project_card .edit{
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+.sidebar .project_list .project_card .progress_wrap{}
+.sidebar .project_list .project_card .progress_wrap .info{}
+.sidebar .project_list .project_card .progress_wrap .info > span{}
+.sidebar .project_list .project_card .progress_wrap .gauge{}
+.sidebar .project_list .project_card .progress_wrap .gauge > span{}
+.sidebar .project_list .project_card .goal{
+    margin-top: 1rem;
+}
+.sidebar .project_list .project_card .goal > span{
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* detail 상세 데이터 */
+.detail{
+    width: 45%;
+    float: right;
+}
+/* detail.html 용 */
+#detail_page{
+    margin-top: 50px;
+    position: relative;
+    min-height: 1500px;
+}
+#detail_page .btn_back{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    right: 50px;
+}
+#detail_page .detail{
+    width: 100%;
+}
+#detail_page .add_dairy{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.detail >li{}
+/* 기본정보 */
+.detail .basic{
+    margin-bottom: 1.5rem;
+}
+.detail .basic .time{
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--subBg100);
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center; */
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.detail .basic .time >span{
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.detail .basic .time .timer{
+    font-weight: 900;
+    font-size: 1.8rem;
+}
+.detail .basic .time .time_btn{}
+.detail .basic .time .time_btn .btn_small > i{
+    padding-right: 5px;
+}
+.detail .basic .time .time_btn .start{display: inline-block;}
+.detail .basic .time .time_btn .puase{display: none;}
+.detail .basic .time .time_btn.on .start{display: none;}
+.detail .basic .time .time_btn.on .puase{display: inline-block;}
+.detail .basic .time .time_btn .save{}
+.detail .basic .time .time_btn .reset{}
+.detail .basic .progress_wrap{
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--subBg100);
+    border-radius: 5px;
+}
+.detail .basic .progress_wrap >span{}
+/* 파트선택 */
+.detail .part_wrap{
+    margin-bottom: 1.5rem;
+}
+.detail .part_wrap .parts{
+    position: relative;
+    display: flex;
+    height: 310px;
+}
+.detail .part_wrap .parts .p_name{}
+.detail .part_wrap .parts .p_cont{
+    position: absolute;
+    top: 50px;
+    left: 0;
+    width: 100%;
+    display: none;
+}
+.detail .part_wrap .parts .p_cont.on{
+    display: block;
+}
+.detail .part_wrap .parts .p_cont .progress_wrap{
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--subBg100);
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+.detail .part_wrap .parts .p_cont .p_add{
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--subBg100);
+    border-radius: 5px;
+}
+.detail .part_wrap .parts .p_cont .p_add > div{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.detail .part_wrap .parts .p_cont .p_add .row_add{
+    margin-bottom: 1rem;
+}
+.detail .part_wrap .parts .p_cont .p_add > div >span{
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.detail .part_wrap .parts .p_cont .p_add > div >span .current{
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+.detail .part_wrap .parts .p_cont .p_add > div >span .goal{
+    font-weight: 700;
+    color: var(--subText_color);
+    font-size: 0.6rem;
+}
+.detail .part_wrap .parts .p_cont .p_add button{
+    background-color: var(--subBg300);
+}
+.detail .part_wrap .parts .p_cont .p_add > div .btn_num{
+    width: 55%;
+    display: flex;
+    justify-content: right;
+}
+.detail .part_wrap .parts .p_cont .p_add > div .btn_num button{}
+.detail .part_wrap .parts .p_cont .p_add > div .btn_num button:first-child{}
+.detail .part_wrap .parts .p_cont .p_add > div .btn_num button:last-child{}
+.detail .part_wrap .parts .p_cont .p_add > div .btn_num input{}
+.detail .part_wrap .parts .p_cont .p_add > div button{
+}
+/* 뜨개일기 */
+.detail .diary{
+    margin-bottom: 1.5rem;
+}
+
+/* 달력 */
+.detail .diary .calendar{
+    position: relative;
+    padding: 1rem;
+    background-color: var(--subBg100);
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+.detail .diary .calendar .cal_btn{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.detail .diary .calendar .cal_btn > div{}
+.detail .diary .calendar .cal_btn .btn_left{}
+.detail .diary .calendar .cal_btn .btn_rigth{}
+.detail .diary .calendar .cal_btn > div i{
+    font-size: 1.2rem;
+    padding: 0 0.5rem;
+}
+.detail .diary .calendar table{
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+.detail .diary .calendar table caption{
+    text-align: center;
+    font-size: 1.2rem;
+    font-family: var(--titleFont);
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+.detail .diary .calendar table tr{
+    font-family: var(--titleFont);
+    font-size: 0.8rem;
+}
+.detail .diary .calendar table tr th{
+    font-weight: 500;
+}
+.detail .diary .calendar table tr td{
+    border: 1px solid var(--subBg300);
+    width: calc(100%/7);
+    font-weight: 400;
+}
+.detail .diary .calendar table tr td .td_inner{
+    width: 100%;
+    height: 100%;
+    padding: 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.detail .diary .calendar table tr td .td_inner em{
+    text-align: left;
+    padding-left: 0.25rem;
+}
+.detail .diary .calendar table tr td .td_inner .diary_pre{
+    width: 100%;
+    height: 50px;
+    position: relative;
+}
+.detail .diary .calendar table tr td .td_inner .diary_pre img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.detail .diary .calendar table tr td .td_inner .diary_pre span{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-family: var(--titleFont);
+    background-color: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: 0.3s;
+}
+.detail .diary .calendar table tr td .td_inner .diary_pre span:hover{
+    background-color: rgba(255, 255, 255, 0.5);
+    color: var(--black);
+}
+.detail .diary .add{
+    margin-bottom: 1rem;
+}
+
+/* 일기추가 */
+.detail .diary .diary_modal_wrap{
+    display: none;
+}
+.detail .diary .diary_modal_wrap.on { 
+    display: block;
+}
+.detail .diary .diary_modal_wrap .diary_modal{
+    position: relative;
+    background-color: var(--subBg100);
+    border-radius: 5px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+.detail .diary .diary_modal_wrap .diary_modal .diary_modal_close{
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background-color: var(--subBg300);
+}
+.detail .diary .diary_modal_wrap .diary_modal h4{
+    font-family: var(--titleFont);
+    color: var(--black);
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+}
+
+/* diary-add.html 용 */
+#diary_add_page{
+    margin: 50px 0;
+}
+#diary_add_page .btn_back{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    right: 50px;
+}
+
+.diary_form{}
+.diary_form .diary_date{
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+}
+.diary_form .diary_img_wrap{
+    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+.diary_form .diary_img_wrap .diary_img{
+    display: none;
+}
+.diary_form .diary_img_wrap .diary_file_name{
+    display: block;
+    width: 65%;
+    height: 40px;
+    padding: 0.5rem;
+    background-color: var(--subBg500);
+    border: 1px solid var(--subBg300);
+    border-radius: 5px;
+    color: var(--mainText_color);
+    font-size: 0.7rem;
+    font-weight: 400;
+}
+.diary_form .diary_img_wrap .img_add{
+    display: inline-block;
+    line-height: 40px;
+}
+.diary_form .diary_img_wrap .diary_img_preview {
+    display: none;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    /* 비율 지정 */
+    object-fit: contain;
+    object-position: center;
+    border: 1px solid var(--subBg300);
+    border-radius: 5px;
+}
+.diary_form .diary_memo{
+    width: 100%;
+    height: 200px;
+    padding: 0.5rem;
+    border: 1px solid var(--subBg300);
+    background-color: var(--subBg500);
+    border-radius: 5px;
+    font-size: 0.7rem;
+    font-weight: 400;
+    font-family: var(--mainFont);
+}
+.diary_form .count_wrap{
+    width: 100%;
+    text-align: right;
+    margin-bottom: 1rem;
+}
+.diary_form .memo_count{
+    text-align: right;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+.diary_form em{
+    font-weight: 700;
+    color: var(--subText_color);
+    font-size: 0.6rem;
+}
+
+
+
+
+
+/* modal_wrap 작품추가 */
+.modal_wrap{
+    display: none;
+    width: 45%;
+    float: left;
+    clear: left;
+    /* 사이드바 아래로 내려오게 */
+    margin-bottom: 30px;
+}
+.modal_wrap.on{
+    display: block;
+}
+.modal_wrap .modal{
+    position: relative;
+}
+.modal_wrap .modal .modal_close{
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: var(--subBg300);
+}
+.modal_wrap .modal > article{
+    margin-bottom: 1.5rem;
+}
+.modal_wrap .modal > article h2{}
+.modal_wrap .modal > article > div{
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--subBg400);
+    border: 1px solid var(--subBg300);
+    border-radius: 5px;
+}
+
+
+/* add.html 용 */
+#add_page{
+    margin: 50px 0;
+}
+#add_page .btn_back{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    right: 50px;
+}
+#add_page .container > article{
+    margin-bottom: 1.5rem;
+}
+#add_page .container > article h2{}
+#add_page .container > article > div{
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--subBg400);
+    border: 1px solid var(--subBg300);
+    border-radius: 5px;
+}
+#add_page .container > article:nth-of-type(1) > div{
+    width: 100%;
+    padding: 0px;
+    background-color: transparent;
+    border: 0px solid var(--subBg300);
+    border-radius: 0px;
+}
+
+/* add_basic */
+.modal_wrap .modal > article:nth-of-type(1) > div{
+    width: 100%;
+    padding: 0px;
+    background-color: transparent;
+    border: 0px solid var(--subBg300);
+    border-radius: 0px;
+}
+.add_basic > input{
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--subBg400);
+    border: 1px solid var(--subBg300);
+    border-radius: 5px;
+}
+.add_basic > input:first-child, .add_basic > select{
+    margin-bottom: 1rem;
+}
+
+/* add_part */
+.add_part_wrap .add_part{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-content: space-between;
+    margin-bottom: 1rem;
+}
+.add_part_wrap .add_part > input{
+    padding: 0.5rem;
+}
+.add_part_wrap .add_part .parts_name{
+    width: 60%;
+    margin-bottom: 1rem;
+}
+.add_part_wrap .add_part .parts_goalRow{
+    width: 48%;
+}
+.add_part_wrap .add_part .parts_goalStitch{
+    width: 48%;
+}
+.add_part_wrap .add_part .save{
+    background-color: var(--subBg200);
+}
+.add_part_wrap .add_part .delete{
+    
+}
+/* add_goal */
+.add_goal_wrap .add_goal{}
+.add_goal_wrap .add_goal .goal_date{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+.add_goal_wrap .add_goal .goal_date >span{
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.add_goal_wrap .add_goal .goal_date >input{
+    padding: 0.5rem;
+    width: 70%;
+}
+.add_goal_wrap .add_goal .goal_time{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.add_goal_wrap .add_goal .goal_time >span{
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.add_goal_wrap .add_goal .goal_time .btn_num{}
+
+/* add_sg */
+.add_sg_wrap{}
+.add_sg_wrap .add_sg{
+    position: relative;
+}
+.add_sg_wrap .add_sg > span{
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.add_sg_wrap .add_sg .swich{
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+.add_sg_wrap .add_sg > select{
+    margin-top: 1rem;
+}
+
+
+
+@media (max-width:960px) {
+    
+}

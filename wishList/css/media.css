@@ -1,0 +1,48 @@
+@media (max-width:1210px) {
+    
+}
+
+@media (max-width:1024px) {
+    
+}
+
+@media (max-width:960px) {
+    .wish_list{
+        margin: 30px 0;
+    }
+    .wish_list .wish_list_wrap .my_list .wish_wrap .wish_card >div .wish_price_text{
+        line-height: 36px;
+    }
+    .wish_list .wish_list_wrap .my_list .wish_wrap .wish_card >div .wish_link{
+        line-height: 36px;
+    }
+}
+
+@media (max-width:768px) {
+    .wish_list .wish_list_wrap{
+        flex-direction: column;
+    }
+    .wish_list .wish_list_wrap .my_list{
+        width: 100%;
+        margin-bottom: 30px;
+    }
+    .wish_list .wish_list_wrap .form_wrap{
+        width: 100%;
+    }
+}
+
+@media (max-width:600px) {}
+
+@media (max-width:480px) {
+    .wish_list{
+        margin: 15px 0;
+    }
+    .wish_list .wish_list_wrap .my_list .wish_wrap .wish_card >div .wish_price_text{
+        line-height: 30px;
+    }
+    .wish_list .wish_list_wrap .my_list .wish_wrap .wish_card >div .wish_link{
+        line-height: 30px;
+    }
+}
+
+@media (max-width:320px) {}
